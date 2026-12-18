@@ -1,0 +1,30 @@
+/* tests/test_runner */
+#include <event.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    // Example test case for the async-epoll-kqueue-system
+    event_t *event = event_new(NULL, -1, EV_PERSIST, test_callback, NULL);
+    if (!event) {
+        perror("Failed to create event");
+        return EXIT_FAILURE;
+    }
+
+    event_add(event, NULL);
+
+    int ret = event_dispatch();
+    if (ret == -1) {
+        perror("Failed to dispatch events");
+        return EXIT_FAILURE;
+    }
+
+    event_free(event);
+
+    return EXIT_SUCCESS;
+}
+
+void test_callback(int fd, short events, void *arg) {
+    // Test callback function
+    printf("Callback called with fd %d and events %d\n", fd, events);
+}
